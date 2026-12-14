@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="img/other/logo-icon.png">
+    <title data-i18n="gameTitle">Bàn Cờ - Chess Variants & AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/@chrisoakman/chessboardjs@1.0.0/dist/chessboard-1.0.0.min.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/game.css?v=3">
+</head>
+
+<body>
+    <div class="page-shell">
+        <header class="game-navbar">
+            <div class="nav-left-group">
+                <a href="index.html" class="brand" aria-label="Trang chủ">
+                    <img id="sidebar-brand-logo" src="img/other/logo-collapse.png" alt="" class="brand-logo-img sm">
+                </a>
+                <nav class="nav-links-group">
+                    <a href="game.html" class="nav-pill-link active" aria-label="Bàn cờ">
+                        <img src="img/other/play-icon.png" alt="" class="nav-icon">
+                        <span class="sr-only" data-i18n="navBoard">Bàn cờ</span>
+                    </a>
+                    <a href="review.html" class="nav-pill-link" aria-label="Game Review">
+                        <img src="img/other/review-icon.png" alt="" class="nav-icon">
+                        <span class="sr-only" data-i18n="navReview">Game Review</span>
+                    </a>
+                </nav>
+            </div>
+
+            <div class="nav-right">
+                <div class="lang-switch" role="group" aria-label="Language selector">
+                    <button type="button" class="lang-btn" data-lang-btn="vi">VI</button>
+                    <button type="button" class="lang-btn" data-lang-btn="en">EN</button>
+                </div>
+                <span class="user-chip" id="nav-user-badge">👤 Khách</span>
+                <button type="button" id="btn-toggle-sidebar" class="sidebar-toggle-btn"
+                    aria-label="Mở rộng sidebar" aria-expanded="false">
+                    <img src="img/other/expand-icon.png" alt="">
+                </button>
+            </div>
+        </header>
+
+        <div class="app-container">
+            <div class="board-section">
+                <div id="eval-wrapper" class="eval-wrapper hidden" title="Eval Bar">
+                    <div class="eval-container">
+                        <div id="eval-fill" class="eval-fill"></div>
+                        <span id="eval-score-top" class="eval-score top"></span>
+                        <span id="eval-score-bottom" class="eval-score bottom">0.0</span>
+                    </div>
+                </div>
+
+                <div class="board-column">
+                    <div class="player-bar">
+                        <div class="player-info">
+                            <div class="avatar bot-avatar">🤖</div>
+                            <div>
+                                <div class="player-name">Stockfish AI <span id="bot-badge" class="badge">Lvl 5</span>
+                                </div>
+                                <div class="player-sub" id="bot-status" data-i18n="botWaiting">Đang chờ...</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="myBoard" class="board"></div>
+
+                    <div class="player-bar">
+                        <div class="player-info">
+                            <div class="avatar user-avatar">♟️</div>
+                            <div>
+                                <div class="player-name" id="current-player-name">Khách <span
+                                        class="badge user">Trắng</span></div>
+                                <div class="player-sub" id="auth-sync-status" data-i18n="syncGuest">Chưa đăng nhập
+                                    (không lưu Firestore)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-tools">
+                <button type="button" id="btn-open-settings" class="sidebar-tool-btn" title="Cài đặt"
+                    aria-label="Cài đặt">⚙</button>
+                <button type="button" id="btn-flip-board" class="sidebar-tool-btn" title="Xoay bàn cờ"
+                    aria-label="Xoay bàn cờ">↻</button>
+            </div>
+
+            <div class="sidebar">
+                <div class="panel-card">
+                    <div class="input-group">
+                        <label for="game-mode" data-i18n="modeLabel">Chế độ chơi (Biến thể):</label>
+
+                        <select id="game-mode" class="hidden">
+                            <option value="standard" selected>Standard Chess</option>
+                            <option value="koth">King of the Hill</option>
+                            <option value="threecheck">Three-Check</option>
+                            <option value="knightmare">Knightmare</option>
+                        </select>
+
+                        <div class="custom-mode-select" id="custom-mode-select">
+                            <button type="button" class="custom-mode-trigger" id="custom-mode-trigger">
+                                <span class="mode-option-left">
+                                    <img id="selected-mode-icon" src="img/other/Standard.png" alt="Mode Icon">
+                                    <span id="selected-mode-text" data-i18n="modeStandard">Cờ Vua Tiêu Chuẩn</span>
+                                </span>
+                                <span class="dropdown-caret">▼</span>
+                            </button>
+
+                            <div class="custom-mode-menu hidden" id="custom-mode-menu">
+                                <button type="button" class="custom-mode-option active" data-value="standard"
+                                    data-icon="img/other/Standard.png">
+                                    <img src="img/other/Standard.png" alt="Standard">
+                                    <span data-i18n="modeStandard">Cờ Vua Tiêu Chuẩn</span>
+                                </button>
+                                <button type="button" class="custom-mode-option" data-value="koth"
+                                    data-icon="img/other/KingHill.png">
+                                    <img src="img/other/KingHill.png" alt="King of the Hill">
+                                    <span data-i18n="modeKoth">King of the Hill (Vua lên đỉnh)</span>
+                                </button>
+                                <button type="button" class="custom-mode-option" data-value="threecheck"
+                                    data-icon="img/other/3Checks.png">
+                                    <img src="img/other/3Checks.png" alt="Three-Check">
+                                    <span data-i18n="modeThreeCheck">Three-Check (Chiếu 3 lần)</span>
+                                </button>
+                                <button type="button" class="custom-mode-option" data-value="knightmare"
+                                    data-icon="img/other/Knightmare.png">
+                                    <img src="img/other/Knightmare.png" alt="Knightmare">
+                                    <span data-i18n="modeKnightmare">Knightmare (Kỵ Sĩ Ác Mộng)</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="bot-level" data-i18n="botLevelLabel">Độ khó Bot:</label>
+                        <select id="bot-level">
+                            <option value="1" data-i18n="lvl1">Cấp 1 - Mới tập chơi (400)</option>
+                            <option value="5" selected data-i18n="lvl5">Cấp 5 - Trung bình (1200)</option>
+                            <option value="12" data-i18n="lvl12">Cấp 12 - Cao thủ (2000)</option>
+                            <option value="20" data-i18n="lvl20">Cấp 20 - Đại kiện tướng (3000+)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="status-banner" id="status">Lượt của quân Trắng</div>
+                <div class="eval-note" id="eval-hint" data-i18n="evalHiddenHint">🔒 Eval Bar ẩn khi đang đấu — sẽ mở khi
+                    trận đấu kết thúc.</div>
+
+                <div id="post-match-review-box" class="post-review-cta hidden">
+                    <button type="button" id="btn-go-review-page" class="btn-start-review"
+                        data-i18n="openReviewPageBtn">📊 Mở trang Game Review</button>
+                </div>
+
+                <div class="moves-panel">
+                    <div class="moves-header">
+                        <span data-i18n="movesHeader">Lịch sử nước đi</span>
+                        <div class="replay-mini-controls">
+                            <button type="button" id="btn-replay-prev" class="mini-btn" title="Previous move"
+                                data-i18n="prevMoveBtn">◀ Trước</button>
+                            <button type="button" id="btn-replay-next" class="mini-btn" title="Next move"
+                                data-i18n="nextMoveBtn">Sau ▶</button>
+                        </div>
+                    </div>
+                    <div id="replay-banner" class="replay-banner hidden">
+                        <span id="replay-banner-text"></span>
+                        <button type="button" id="btn-exit-replay" class="mini-btn accent" data-i18n="backToLiveBtn">⏩
+                            Về thế cờ hiện tại</button>
+                    </div>
+                    <div id="move-history" class="moves-list"></div>
+                </div>
+
+                <div class="action-buttons">
+                    <button type="button" id="btn-reset" class="btn-primary" data-i18n="startGameBtn">▶ Bắt đầu trận
+                        đấu</button>
+                    <button type="button" id="btn-undo" class="btn-secondary" data-i18n="undoBtn">↩ Đi lại</button>
+                    <button type="button" id="btn-resign" class="btn-danger" data-i18n="resignBtn" disabled>🏳 Đầu
+                        hàng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="settings-modal" class="settings-backdrop hidden" role="dialog" aria-modal="true"
+        aria-labelledby="settings-title">
+        <div class="settings-card">
+            <div class="settings-head">
+                <h3 id="settings-title" data-i18n="settingsTitle">⚙️ Cài đặt bàn cờ & quân cờ</h3>
+                <button type="button" id="btn-close-settings" class="settings-close-btn" aria-label="Đóng">✕</button>
+            </div>
+
+            <div class="settings-section">
+                <label for="setting-piece-set" data-i18n="chessPieces">Bộ quân cờ (Chess Pieces):</label>
+                <select id="setting-piece-set">
+                    <option value="classic" data-i18n="classic">Classic</option>
+                    <option value="neo" data-i18n="neo">Neo</option>
+                    <option value="icy-sea" data-i18n="icySea">Icy Sea</option>
+                </select>
+            </div>
+
+            <div class="settings-section">
+                <label for="setting-board-preset" data-i18n="chessBoard">Mẫu màu bàn cờ nhanh:</label>
+                <select id="setting-board-preset">
+                    <option value="classic-green" data-i18n="classicGreen">Xanh cổ điển (#eeeed2 / #769656)</option>
+                    <option value="chocolate" data-i18n="chocolate">Socola (#f0d9b5 / #b58863)</option>
+                    <option value="slate" data-i18n="slate">Xanh đá (#dee3e6 / #607d8b)</option>
+                    <option value="purple" data-i18n="purple">Tím trầm (#e6e0f0 / #6c5b8c)</option>
+                    <option value="pink" data-i18n="pink">Màu hồng sáng (#F5F0F1 / #EC94A4)</option>
+                    <option value="icy-sea" data-i18n="icySea">Biển băng (#d8f3f5 / #3f8da2)</option>
+                    <option value="wood" data-i18n="wood">Gỗ ấm (#f0e6d2 / #b58863)</option>
+                    <option value="custom" data-i18n="custom">Tùy chỉnh màu riêng</option>
+                </select>
+            </div>
+
+            <div class="settings-toggle-row">
+                <label for="setting-premove-mode" data-i18n="premoveSetting">Premove</label>
+                <select id="setting-premove-mode">
+                    <option value="off" data-i18n="premoveOff">Tắt</option>
+                    <option value="single" data-i18n="premoveSingle">1 premove</option>
+                    <option value="multi" data-i18n="premoveMulti">Nhiều premove</option>
+                </select>
+            </div>
+
+            <div class="settings-color-grid">
+                <div class="settings-color-item">
+                    <label for="setting-light-color" data-i18n="lightSquare">Ô sáng (Light Square)</label>
+                    <div class="color-picker-row">
+                        <input type="color" id="setting-light-color" value="#eeeed2">
+                        <span id="setting-light-hex">#eeeed2</span>
+                    </div>
+                </div>
+
+                <div class="settings-color-item">
+                    <label for="setting-dark-color" data-i18n="darkSquare">Ô tối (Dark Square)</label>
+                    <div class="color-picker-row">
+                        <input type="color" id="setting-dark-color" value="#769656">
+                        <span id="setting-dark-hex">#769656</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-actions">
+                <button type="button" id="btn-reset-settings" class="btn-secondary btn-sm" data-i18n="defaultBtn">Mặc định</button>
+                <button type="button" id="btn-save-settings" class="btn-primary btn-sm" data-i18n="saveBtn">Lưu & áp dụng</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://unpkg.com/@chrisoakman/chessboardjs@1.0.0/dist/chessboard-1.0.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+    <script type="module" src="javascript/game.js?v=21"></script>
+</body>
+
+</html>

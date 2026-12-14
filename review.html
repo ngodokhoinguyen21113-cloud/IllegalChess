@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="img/other/logo-icon.png">
+    <title data-i18n="reviewPageTitle">Game Review - Phân Tích Ván Đấu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/@chrisoakman/chessboardjs@1.0.0/dist/chessboard-1.0.0.min.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/game.css">
+    <link rel="stylesheet" href="css/review.css">
+</head>
+<body>
+    <div class="review-shell">
+        <header class="game-navbar">
+            <div class="nav-left-group">
+                <a href="index.html" class="brand" aria-label="Trang chủ">
+                    <img id="sidebar-brand-logo" src="img/other/logo-collapse.png" alt="" class="brand-logo-img sm">
+                </a>
+                <nav class="nav-links-group">
+                    <a href="game.html" class="nav-pill-link" aria-label="Bàn cờ">
+                        <img src="img/other/play-icon.png" alt="" class="nav-icon">
+                        <span class="sr-only" data-i18n="navBoard">Bàn cờ</span>
+                    </a>
+                    <a href="review.html" class="nav-pill-link active" aria-label="Game Review">
+                        <img src="img/other/review-icon.png" alt="" class="nav-icon">
+                        <span class="sr-only" data-i18n="navReview">Game Review</span>
+                    </a>
+                </nav>
+            </div>
+
+            <div class="nav-right">
+                <div class="lang-switch" role="group" aria-label="Language selector">
+                    <button type="button" class="lang-btn" data-lang-btn="vi">VI</button>
+                    <button type="button" class="lang-btn" data-lang-btn="en">EN</button>
+                </div>
+                <span class="user-chip" id="review-nav-user-badge">👤 Khách</span>
+                <a href="game.html" class="review-back-btn" data-i18n="backToBoardBtn">← Quay lại Bàn cờ</a>
+                <button type="button" id="btn-toggle-sidebar" class="sidebar-toggle-btn"
+                    aria-label="Mở rộng sidebar" aria-expanded="false">
+                    <img src="img/other/expand-icon.png" alt="">
+                </button>
+            </div>
+        </header>
+
+        <div id="empty-review-state" class="empty-review-box hidden">
+            <p class="muted-text" data-i18n="reviewNoGameData">Chưa có ván đấu nào để phân tích. Hãy hoàn thành một ván ở Bàn cờ trước.</p>
+            <a href="game.html" class="btn-primary review-cta-link" data-i18n="backToBoardBtn">← Quay lại Bàn cờ</a>
+        </div>
+
+        <div id="review-active-layout" class="review-layout">
+            <div class="review-board-area">
+                <div id="eval-wrapper" class="eval-wrapper" title="Eval Bar">
+                    <div class="eval-container">
+                        <div id="eval-fill" class="eval-fill"></div>
+                        <span id="eval-score-top" class="eval-score top"></span>
+                        <span id="eval-score-bottom" class="eval-score bottom">0.0</span>
+                    </div>
+                </div>
+
+                <div class="board-column">
+                    <div class="player-bar">
+                        <div class="player-info">
+                            <div class="avatar bot-avatar">🤖</div>
+                            <div>
+                                <div class="player-name">Stockfish AI <span id="review-bot-badge" class="badge">Lvl 5</span></div>
+                                <div class="player-sub" id="review-match-meta"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="reviewBoard" class="board"></div>
+
+                    <div class="player-bar">
+                        <div class="player-info">
+                            <div class="avatar user-avatar">♟️</div>
+                            <div>
+                                <div class="player-name" id="review-player-name">White</div>
+                                <div class="player-sub" id="review-result-text"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="review-panel-column">
+                <div class="review-header">
+                    <span class="review-title">
+                        <img src="img/other/review-icon.png" alt="" class="review-title-icon">
+                        <span data-i18n="gameReviewTitle">Game Review</span>
+                    </span>
+                    <span id="review-status-text" class="review-progress-text"></span>
+                </div>
+
+                <div id="review-categories-list" class="review-table"></div>
+
+                <div class="review-meta-box">
+                    <div class="review-rating-row">
+                        <span data-i18n="gameRatingLabel">Game Rating</span>
+                        <span id="review-rating-white" class="rating-pill light">-</span>
+                        <span id="review-rating-black" class="rating-pill dark">-</span>
+                    </div>
+                    <div class="phase-row">
+                        <span data-i18n="openingLabel">Opening</span>
+                        <span id="review-opening-white" class="review-icon-fallback">-</span>
+                        <span id="review-opening-black" class="review-icon-fallback">-</span>
+                    </div>
+                    <div class="phase-row">
+                        <span data-i18n="middlegameLabel">Middlegame</span>
+                        <span id="review-mid-white" class="review-icon-fallback">-</span>
+                        <span id="review-mid-black" class="review-icon-fallback">-</span>
+                    </div>
+                </div>
+
+                <button type="button" id="btn-start-review" class="btn-start-review" disabled data-i18n="startReviewAndOpenBtn">▶ Start Review</button>
+
+                <div class="moves-panel">
+                    <div class="moves-header">
+                        <span data-i18n="movesHeader">Lịch sử nước đi</span>
+                        <div class="replay-mini-controls">
+                            <button type="button" id="btn-replay-prev" class="mini-btn" data-i18n="prevMoveBtn">◀ Trước</button>
+                            <button type="button" id="btn-replay-next" class="mini-btn" data-i18n="nextMoveBtn">Sau ▶</button>
+                        </div>
+                    </div>
+                    <div id="replay-banner" class="replay-banner hidden">
+                        <span id="replay-banner-text"></span>
+                        <button type="button" id="btn-exit-replay" class="mini-btn accent" data-i18n="backToLiveBtn">⏩ Về thế cờ hiện tại</button>
+                    </div>
+                    <div id="move-history" class="moves-list"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://unpkg.com/@chrisoakman/chessboardjs@1.0.0/dist/chessboard-1.0.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+    <script type="module" src="javascript/review-page.js?v=14"></script>
+</body>
+</html>

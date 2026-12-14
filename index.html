@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="img/other/logo-icon.png">
+    <title data-i18n="homeTitle">Chess Variants Hub - Trang Chủ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+    <div class="home-shell">
+        <header class="top-nav game-navbar">
+            <div class="nav-left-group">
+                <a href="index.html" class="brand" aria-label="Trang chủ">
+                    <img id="sidebar-brand-logo" src="img/other/logo-collapse.png" alt="" class="brand-logo-img sm">
+                </a>
+                <nav class="nav-links-group">
+                    <a href="game.html" class="nav-pill-link" aria-label="Bàn cờ">
+                        <img src="img/other/play-icon.png" alt="" class="nav-icon">
+                        <span class="sr-only" data-i18n="navBoard">Bàn cờ</span>
+                    </a>
+                    <a href="review.html" class="nav-pill-link" aria-label="Game Review">
+                        <img src="img/other/review-icon.png" alt="" class="nav-icon">
+                        <span class="sr-only" data-i18n="navReview">Game Review</span>
+                    </a>
+                </nav>
+            </div>
+            <div class="nav-right">
+                <div class="lang-switch" role="group" aria-label="Language selector">
+                    <button type="button" class="lang-btn" data-lang-btn="vi">VI</button>
+                    <button type="button" class="lang-btn" data-lang-btn="en">EN</button>
+                </div>
+                <nav class="nav-actions" id="nav-auth-area">
+                    <button type="button" id="btn-open-auth" class="btn-secondary btn-sm"
+                        title="Đăng nhập / Đăng ký" aria-label="Đăng nhập / Đăng ký">👤</button>
+                </nav>
+                <button type="button" id="btn-toggle-sidebar" class="sidebar-toggle-btn"
+                    aria-label="Mở rộng sidebar" aria-expanded="false">
+                    <img src="img/other/expand-icon.png" alt="">
+                </button>
+            </div>
+        </header>
+
+        <main class="hero-grid">
+            <section class="hero-left">
+                <span class="pill-tag" data-i18n="pillTag">Firebase Auth & Firestore • Web Chess AI</span>
+                <h1 data-i18n="heroHeading">Chơi Cờ Vua, Biến Thể Độc Lạ & Đấu Bot AI</h1>
+                <p data-i18n-html="heroDesc">
+                    Thi đấu với <strong>Stockfish AI</strong> trong cờ vua tiêu chuẩn hoặc các biến thể <strong>King of the Hill</strong> và <strong>Three-Check</strong>.
+                </p>
+
+                <div class="hero-cta">
+                    <a href="game.html" class="btn-link btn-primary" data-i18n="enterBoardBtn">▶ Vào Bàn Cờ Ngay</a>
+                    <button type="button" id="btn-hero-auth" class="btn-secondary" data-i18n="firebaseAccount">👤 Tài khoản Firebase</button>
+                </div>
+
+                <div class="stats-row">
+                    <div class="stat-box">
+                        <div class="stat-num" id="stat-games">0</div>
+                        <div class="stat-label" data-i18n="statGames">Trận đã chơi</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-num" id="stat-wins">0</div>
+                        <div class="stat-label" data-i18n="statWins">Trận thắng</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-num" id="stat-mode">AI</div>
+                        <div class="stat-label" data-i18n="statModeLabel">Lưu Firestore</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="hero-right">
+                <div class="feature-card">
+                    <h3 data-i18n="featStdTitle">♟️ Cờ Vua Tiêu Chuẩn</h3>
+                    <p data-i18n="featStdDesc">Đầy đủ luật nhập thành, bắt tốt qua đường, phong cấp và Bot AI nhiều cấp độ.</p>
+                </div>
+                <div class="feature-card">
+                    <h3 data-i18n="featVarTitle">⛰️ King of the Hill & ⚡ Three-Check</h3>
+                    <p data-i18n="featVarDesc">Đưa Vua chiếm 4 ô trung tâm (d4, d5, e4, e5) hoặc chiếu tướng đối thủ đủ 3 lần để thắng nhanh.</p>
+                </div>
+                <!-- <div class="feature-card">
+                    <h3 data-i18n="featEvalTitle">📊 Eval Bar Sau Ván Đấu</h3>
+                    <p data-i18n="featEvalDesc">Ẩn thanh đánh giá khi đang giao tranh; tự động hiện lên khi ván kết thúc để soi lại thế trận.</p>
+                </div> -->
+            </section>
+        </main>
+
+        <section class="history-section">
+            <h2 data-i18n="historyHeading">Lịch sử ván đấu gần đây</h2>
+            <div id="recent-matches" class="recent-matches-list">
+                <p class="muted-text" data-i18n="loginToSyncHistory">Đăng nhập để đồng bộ lịch sử ván đấu trên Firestore.</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Modal Đăng nhập / Đăng ký -->
+    <div id="auth-modal" class="modal-backdrop hidden">
+        <div class="modal-card">
+            <div class="modal-head">
+                <div class="auth-tabs">
+                    <button type="button" id="tab-login" class="tab-btn active" data-i18n="loginTab">Đăng nhập</button>
+                    <button type="button" id="tab-register" class="tab-btn" data-i18n="registerTab">Đăng ký</button>
+                </div>
+                <button type="button" id="btn-close-auth" class="close-btn">✕</button>
+            </div>
+
+            <form id="auth-form" class="auth-form">
+                <div id="name-field" class="input-group hidden">
+                    <label for="auth-name" data-i18n="displayNameLabel">Tên hiển thị</label>
+                    <input type="text" id="auth-name" data-i18n-placeholder="displayNamePlaceholder" placeholder="Ví dụ: Anh Hùng">
+                </div>
+                <div class="input-group">
+                    <label for="auth-email" data-i18n="emailLabel">Email</label>
+                    <input type="email" id="auth-email" required placeholder="you@example.com">
+                </div>
+                <div class="input-group">
+                    <label for="auth-password" data-i18n="passwordLabel">Mật khẩu (tối thiểu 6 ký tự)</label>
+                    <input type="password" id="auth-password" required minlength="6" placeholder="••••••••">
+                </div>
+                <p id="auth-error" class="error-text"></p>
+                <button type="submit" id="auth-submit-btn" class="btn-primary" data-i18n="loginBtn">Đăng nhập</button>
+            </form>
+
+            <div class="divider"><span data-i18n="orDivider">hoặc</span></div>
+
+            <button type="button" id="btn-google-login" class="btn-secondary full-width" data-i18n="googleBtn">
+                G Tiếp tục với Google
+            </button>
+        </div>
+    </div>
+
+    <script type="module" src="javascript/auth.js"></script>
+</body>
+</html>
